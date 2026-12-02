@@ -154,7 +154,9 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
 .gbtn.gold{background:#c9a24a;color:#0f3d2e;border:0}
 .gbtn.out{background:transparent;border:1.5px solid #c9a24a;color:#fbf6e9;font-weight:700;font-size:17px}
 .gframe .note{font-size:12.5px;color:#b9cdc1;line-height:1.7}
-.gframe .by{font-size:13px;color:#c9a24a;font-weight:600}.gcard small{display:block;margin-top:6px;color:#8a7a62;font-size:12.5px;line-height:1.6}
+.gframe .by{font-size:13px;color:#c9a24a;font-weight:600}
+@media (max-height:900px){.gframe{gap:6px;padding:16px 22px 12px}.gframe .orn svg{width:42px;height:42px}.gframe h1{font-size:38px}.gframe .sil svg{width:min(250px,100%)}.gframe .btns{gap:8px}.gbtn{height:46px;font-size:16px}.gframe .sub{font-size:14px}.gframe .bsm{font-size:20px}}
+@media (max-height:700px){.gframe .sil{display:none}}.gcard small{display:block;margin-top:6px;color:#8a7a62;font-size:12.5px;line-height:1.6}
 #loginm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:94;padding:16px}
 #childm,#delm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
 #chnames{direction:rtl;text-align:right;font-family:Cairo,Tahoma,sans-serif;font-size:14px}
@@ -206,6 +208,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
 #legend span.pth i{width:14px;height:4px;border-radius:2px;background:#d9a520}
 #kinm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
 #kinm.on{display:flex}
+@media (min-width:901px){#legend{top:84px;right:18px;flex-direction:column;align-items:flex-end;max-width:none}}
 @media (max-width:720px){#legend{top:128px;max-width:calc(100% - 28px)}}
 </style>
 </head>
@@ -638,7 +641,7 @@ function posterSvg(g){
   if(window.qrcode&&!window.__noQR){
     try{
       var qq=window.qrcode(0,'M');qq.addData(location.href.split('#')[0]);qq.make();
-      var mc=qq.getModuleCount(),cs=6,qs=mc*cs,qx=F+78,qy=H-F-qs-96,qd='';
+      var mc=qq.getModuleCount(),cs=6,qs=mc*cs,qx=F+170,qy=H-F-qs-190,qd='';
       for(var qr=0;qr<mc;qr++)for(var qc=0;qc<mc;qc++)if(qq.isDark(qr,qc))qd+='M'+(qx+qc*cs)+' '+(qy+qr*cs)+'h'+cs+'v'+cs+'h-'+cs+'z';
       s.push('<g><rect x="'+(qx-16)+'" y="'+(qy-16)+'" width="'+(qs+32)+'" height="'+(qs+62)+'" rx="14" fill="#fff" stroke="'+P.line+'" stroke-width="1.5"/><path d="'+qd+'" fill="#14100c"/><text x="'+(qx+qs/2)+'" y="'+(qy+qs+28)+'" text-anchor="middle" style="font:700 17px Cairo,sans-serif;fill:'+P.ink+'">امسح لفتح الشجرة</text></g>');
     }catch(_){}
@@ -1053,7 +1056,7 @@ function updateLegend(){
   var el=$('#legend');if(!el||!C)return;
   var cnt=Math.max(0,Math.min(8,V.maxD-(C.virtual?0:C.depth))),h='';
   for(var i=0;i<cnt;i++)h+='<span><i style="background:'+COLS[i%8]+'"></i>الجيل '+arNum((C.virtual?0:C.depth)+1+i)+'</span>';
-  el.innerHTML=h+'<span class="pth"><i></i>مسار النسب</span>';
+  el.innerHTML=h;
 }
 var kinEl=$('#kinm'),kinMap={};
 function ancestorsOf(n){var a=[];while(n&&!n.virtual){a.push(n);n=n.parent}return a}
