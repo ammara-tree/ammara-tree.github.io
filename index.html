@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ebe1c8; --paper:#fffdf7; --ink:#2f2119; --muted:#7b6a5c;
-  --brown:#8a5a44; --green:#2f7d4f; --green-d:#1f6f4a; --gold:#c9a24a;
+  --bg:#f6f1e3; --paper:#fffdf7; --ink:#2f2119; --muted:#7b6a5c;
+  --brown:#8a5a44; --green:#1f6f4a; --green-d:#1f6f4a; --gold:#c9a24a; --em:#0f3d2e;
   --shadow:0 10px 30px rgba(60,40,20,.2);
 }
 *{box-sizing:border-box}
@@ -19,7 +19,9 @@ button{font-family:inherit;cursor:pointer}
 header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:linear-gradient(180deg,#fffaf0,#f5ecd5);border-bottom:2px solid #d9bd78;z-index:30;flex-wrap:wrap;box-shadow:0 2px 12px rgba(80,55,20,.12)}
 .brand{display:flex;align-items:center;gap:10px;min-width:170px}
 .brand svg{width:36px;height:36px;flex:none}
-.brand h1{font-size:17px;margin:0;font-weight:800;line-height:1.2}
+.brand h1{font-family:'Aref Ruqaa',serif;font-size:22px;margin:0;font-weight:700;line-height:1.2;color:var(--em)}
+.badge{background:var(--em);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.brand .badge svg{width:26px;height:26px}
 .brand small{color:var(--muted);font-size:12px}
 .search{position:relative;flex:1;min-width:230px;max-width:560px}
 .search input{width:100%;font:600 16px Cairo,Tahoma,sans-serif;padding:11px 44px 11px 14px;border:1.5px solid #d8c7a3;border-radius:14px;background:#fff;color:var(--ink);outline:none;transition:.15s}
@@ -91,7 +93,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
 #panel{position:absolute;left:14px;bottom:14px;width:330px;max-height:62%;overflow:auto;background:var(--paper);border:1px solid #e0d2b2;border-radius:18px;box-shadow:var(--shadow);padding:16px;z-index:12;cursor:default;animation:up .3s ease}
 @keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 #panel[hidden]{display:none}
-#panel h2{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--green-d)}
+#panel h2{margin:0 0 4px;font-family:'Aref Ruqaa',serif;font-size:27px;font-weight:700;color:var(--em)}
 #panel .lin{font-size:13.5px;line-height:1.9;color:#4a3a2f;background:#faf4e4;border-radius:12px;padding:9px 12px;margin:8px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#f4ede0;border-radius:12px;text-align:center;padding:8px 2px}
@@ -137,13 +139,22 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
 #umlist{margin:8px 0 14px;max-height:200px;overflow:auto}
 .umr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#faf4e4;border-radius:10px;margin-bottom:6px;font-weight:700}
 .umr small{color:#8a7a62;font-weight:600}
-#gate{position:fixed;inset:0;background:rgba(18,32,24,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
+#gate{position:fixed;inset:0;background:#0f3d2e;display:none;align-items:stretch;justify-content:center;z-index:93;padding:14px}
 #gate.on{display:flex}
-.gcard{max-width:380px;text-align:center}
-.gcard .gt{font-size:24px;font-weight:800;color:var(--green-d);margin-bottom:2px}
-.gcard p{margin:4px 0 16px;color:#6b5c45}
-.gcard .big{display:block;width:100%;padding:14px;font-size:17px;margin:0 0 10px}
-.gcard small{display:block;margin-top:6px;color:#8a7a62;font-size:12.5px;line-height:1.6}
+.gframe{width:min(520px,100%);box-sizing:border-box;border:1.5px solid #c9a24a;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:22px 22px 16px;color:#fbf6e9;text-align:center;overflow:auto}
+.gframe .bsm{font-family:'Aref Ruqaa',serif;font-size:24px;color:#c9a24a}
+.gframe .orn svg{width:56px;height:56px;display:block}
+.gframe .sil svg{width:min(346px,100%);height:auto;display:block}
+.gframe h1{margin:0;font-family:'Aref Ruqaa',serif;font-size:44px;white-space:nowrap;font-weight:700;line-height:1.15;color:#fbf6e9}
+.gframe .sub{font-size:15px;color:#d8e4dc}
+.gframe .chips{display:flex;gap:10px;justify-content:center}
+.gframe .chips span{border:1px solid rgba(201,162,74,.6);border-radius:30px;padding:6px 16px;font-size:14px;font-weight:700}
+.gframe .btns{width:100%;display:flex;flex-direction:column;gap:12px}
+.gbtn{height:52px;border-radius:14px;font-weight:800;font-size:18px;width:100%}
+.gbtn.gold{background:#c9a24a;color:#0f3d2e;border:0}
+.gbtn.out{background:transparent;border:1.5px solid #c9a24a;color:#fbf6e9;font-weight:700;font-size:17px}
+.gframe .note{font-size:12.5px;color:#b9cdc1;line-height:1.7}
+.gframe .by{font-size:13px;color:#c9a24a;font-weight:600}.gcard small{display:block;margin-top:6px;color:#8a7a62;font-size:12.5px;line-height:1.6}
 #loginm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:94;padding:16px}
 #childm,#delm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
 #chnames{direction:rtl;text-align:right;font-family:Cairo,Tahoma,sans-serif;font-size:14px}
@@ -168,7 +179,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
   header{gap:6px 8px;padding:6px 10px;border-bottom-width:1.5px}
   .brand{min-width:0;gap:8px}
   .brand svg{width:30px;height:30px}
-  .brand h1{font-size:16px}
+  .brand h1{font-size:19px}
   .brand small{font-size:11px}
   #btnMenu{display:block;margin-inline-start:auto;padding:7px 12px;font-size:13px;order:2}
   .search{order:3;flex-basis:100%;max-width:none;min-width:0}
@@ -188,12 +199,20 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
   .tools button{width:38px;height:38px;border-radius:11px;font-size:18px}
   #panel{left:8px;right:8px;bottom:90px;width:auto;max-height:50%}
 }
+#legend{position:absolute;top:12px;right:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:9;max-width:calc(100% - 80px);pointer-events:none}
+#legend span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,252,243,.92);border:1px solid #e0d2b2;border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:600;color:#4a3a2f}
+#legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#legend span.pth{background:#fff3cf;border-color:#ecd9a0;color:#6b4e08;font-weight:700}
+#legend span.pth i{width:14px;height:4px;border-radius:2px;background:#d9a520}
+#kinm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
+#kinm.on{display:flex}
+@media (max-width:720px){#legend{top:128px;max-width:calc(100% - 28px)}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#eef6f0" stroke="#c9a24a" stroke-width="1.8"/><path d="M20 33V20M20 20c0-6-4-9-8-10M20 24c0-5 4-8 8-9M20 29c-3-1-6-3-7-6" stroke="#8a5a44" stroke-width="2" stroke-linecap="round"/><path d="M12 10c-1 4 1 7 4 8-1-4-1-6-4-8Zm16 5c1 4-1 6-4 7 1-3 1-5 4-7Z" fill="#2f7d4f"/></svg>
+    <span class="badge"><svg width="30" height="30" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28.0,1.0 33.4,15.1 47.1,8.9 40.9,22.6 55.0,28.0 40.9,33.4 47.1,47.1 33.4,40.9 28.0,55.0 22.6,40.9 8.9,47.1 15.1,33.4 1.0,28.0 15.1,22.6 8.9,8.9 22.6,15.1" fill="#c9a24a"/><circle cx="28" cy="28" r="6" fill="#0f3d2e"/></svg></span>
     <div><h1 id="title">شجرة العشيرة</h1><small id="count"></small></div>
   </div>
   <div class="search">
@@ -234,6 +253,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
     <button id="zout" title="تصغير">−</button>
     <button id="zfit" title="عرض الشجرة كاملة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
+  <div id="legend"></div>
   <aside id="panel" hidden></aside>
 </div>
 
@@ -274,12 +294,34 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
   </div>
 </div>
 <div id="gate">
-  <div class="card gcard">
-    <div class="gt">شجرة عائلة ال عمارة</div>
-    <p>اختر طريقة الدخول</p>
-    <button class="btn pri big" id="gEd">دخول كمحرر</button>
-    <button class="btn big" id="gVis">دخول كزائر</button>
-    <small>المحرر يضيف الأسماء ويحذفها، والزائر يتصفح الشجرة ويبحث فيها.</small>
+  <div class="gframe">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="orn"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28.0,1.0 33.4,15.1 47.1,8.9 40.9,22.6 55.0,28.0 40.9,33.4 47.1,47.1 33.4,40.9 28.0,55.0 22.6,40.9 8.9,47.1 15.1,33.4 1.0,28.0 15.1,22.6 8.9,8.9 22.6,15.1" fill="#c9a24a"/><polygon points="33.4,15.1 33.7,22.3 40.9,22.6 36.0,28.0 40.9,33.4 33.7,33.7 33.4,40.9 28.0,36.0 22.6,40.9 22.3,33.7 15.1,33.4 20.0,28.0 15.1,22.6 22.3,22.3 22.6,15.1 28.0,20.0" fill="#0f3d2e"/><circle cx="28" cy="28" r="3.5" fill="#c9a24a"/></svg></div>
+      <div class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>شجرة آل عمارة</h1>
+      <div class="sub">سلسلة نسب العشيرة وأجيالها في مكان واحد</div>
+    </div>
+    <div class="sil" style="opacity:.9"><svg viewBox="0 0 346 220" width="346" height="220" style="display:block;direction:ltr" role="img" aria-label="رسم شجرة العشيرة"><ellipse cx="173" cy="208" rx="70" ry="7" fill="rgba(70,50,20,.2)"/><path d="M167 170 L179 170 L190 206 L156 206 Z" fill="#c9a24a" opacity=".7"/><path d="M173.0 170.0C166.6 151.0 156.9 158.2 140.7 146.3" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="7.0" stroke-linecap="round"/><path d="M140.7 146.3C110.1 123.9 106.9 128.5 74.8 108.3" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M140.7 146.3C110.1 123.9 113.6 119.4 84.7 94.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M173.0 170.0C154.5 115.0 134.7 126.4 96.4 82.9" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="7.0" stroke-linecap="round"/><path d="M173.0 170.0C166.6 151.0 178.7 150.8 184.4 131.7" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="7.0" stroke-linecap="round"/><path d="M184.4 131.7C190.1 112.5 155.9 112.5 150.2 93.3" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M150.2 93.3C145.1 76.1 119.5 87.9 109.7 72.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M150.2 93.3C145.1 76.1 131.9 81.0 124.3 64.7" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M150.2 93.3C145.1 76.1 145.1 76.1 140.0 58.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M150.2 93.3C145.1 76.1 158.9 73.0 156.3 55.2" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M150.2 93.3C145.1 76.1 173.0 72.0 173.0 54.0" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M184.4 131.7C190.1 112.5 181.6 110.6 184.5 90.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M184.5 90.8C187.1 73.0 187.1 73.0 189.7 55.2" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M184.4 131.7C190.1 112.5 198.2 115.5 206.6 97.4" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M206.6 97.4C214.1 81.0 200.9 76.1 206.0 58.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M206.6 97.4C214.1 81.0 214.1 81.0 221.7 64.7" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M206.6 97.4C214.1 81.0 226.5 87.9 236.3 72.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M184.4 131.7C190.1 112.5 218.7 131.1 233.9 118.2" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="3.6" stroke-linecap="round"/><path d="M233.9 118.2C247.6 106.5 237.7 96.4 249.6 82.9" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M233.9 118.2C247.6 106.5 247.6 106.5 261.3 94.8" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><path d="M233.9 118.2C247.6 106.5 256.0 117.9 271.2 108.3" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/><circle cx="140.7" cy="146.3" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="74.8" cy="108.3" r="2.4" fill="#c9a24a"/><circle cx="84.7" cy="94.8" r="2.4" fill="#c9a24a"/><circle cx="96.4" cy="82.9" r="2.4" fill="#c9a24a"/><circle cx="184.4" cy="131.7" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="150.2" cy="93.3" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="109.7" cy="72.8" r="2.4" fill="#c9a24a"/><circle cx="124.3" cy="64.7" r="2.4" fill="#c9a24a"/><circle cx="140.0" cy="58.8" r="2.4" fill="#c9a24a"/><circle cx="156.3" cy="55.2" r="2.4" fill="#c9a24a"/><circle cx="173.0" cy="54.0" r="2.4" fill="#c9a24a"/><circle cx="184.5" cy="90.8" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="189.7" cy="55.2" r="2.4" fill="#c9a24a"/><circle cx="206.6" cy="97.4" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="206.0" cy="58.8" r="2.4" fill="#c9a24a"/><circle cx="221.7" cy="64.7" r="2.4" fill="#c9a24a"/><circle cx="236.3" cy="72.8" r="2.4" fill="#c9a24a"/><circle cx="233.9" cy="118.2" r="4.5" fill="#c9a24a" stroke="#fff" stroke-width="1.2" opacity="1"/><circle cx="249.6" cy="82.9" r="2.4" fill="#c9a24a"/><circle cx="261.3" cy="94.8" r="2.4" fill="#c9a24a"/><circle cx="271.2" cy="108.3" r="2.4" fill="#c9a24a"/><circle cx="173" cy="170" r="6.5" fill="#c9a24a"/></svg></div>
+    <div class="chips"><span id="gN">—</span><span id="gG">—</span></div>
+    <div class="btns">
+      <button class="gbtn gold" id="gVis">تصفّح الشجرة</button>
+      <button class="gbtn out" id="gEd">دخول المحرر</button>
+      <div class="note">الزائر يتصفح الشجرة ويبحث فيها، والمحرر يضيف الأسماء والصور.</div>
+    </div>
+    <div class="by" id="gBy"></div>
+  </div>
+</div>
+<div id="kinm">
+  <div class="card" style="max-width:430px">
+    <h3>صلة القرابة</h3>
+    <p>اختر شخصين لمعرفة أقرب جد يجمعهما ودرجة القرابة بينهما.</p>
+    <label for="kin1">الشخص الأول</label>
+    <input type="text" id="kin1" list="kinl" autocomplete="off" placeholder="اكتب الاسم واختر من القائمة">
+    <label for="kin2">الشخص الثاني</label>
+    <input type="text" id="kin2" list="kinl" autocomplete="off" placeholder="اكتب الاسم واختر من القائمة">
+    <datalist id="kinl"></datalist>
+    <div id="kinres" style="margin-top:12px;font-size:14.5px;line-height:1.9;color:#2b2018;min-height:24px"></div>
+    <div class="row"><button class="btn pri" id="kinok">احسب</button><button class="btn" id="kinclose">إغلاق</button></div>
   </div>
 </div>
 <div id="loginm" class="modal2">
@@ -593,6 +635,14 @@ function posterSvg(g){
     var pw=tw('إعداد: '+preparer,24,700)+70,py=g.gy+160;
     s.push('<g transform="translate('+cx+' '+py+')"><rect x="'+f1(-pw/2)+'" y="-30" width="'+f1(pw)+'" height="60" rx="30" fill="'+P.cart+'" stroke="'+P.line+'" stroke-width="1.5"/><rect x="'+f1(-pw/2+6)+'" y="-24" width="'+f1(pw-12)+'" height="48" rx="24" fill="none" stroke="url(#gold)" stroke-width="2.6"/><text text-anchor="middle" y="8" style="font:700 24px Cairo,sans-serif;fill:'+P.ink+'">إعداد: '+esc(preparer)+'</text></g>');
   }
+  if(window.qrcode&&!window.__noQR){
+    try{
+      var qq=window.qrcode(0,'M');qq.addData(location.href.split('#')[0]);qq.make();
+      var mc=qq.getModuleCount(),cs=6,qs=mc*cs,qx=F+78,qy=H-F-qs-96,qd='';
+      for(var qr=0;qr<mc;qr++)for(var qc=0;qc<mc;qc++)if(qq.isDark(qr,qc))qd+='M'+(qx+qc*cs)+' '+(qy+qr*cs)+'h'+cs+'v'+cs+'h-'+cs+'z';
+      s.push('<g><rect x="'+(qx-16)+'" y="'+(qy-16)+'" width="'+(qs+32)+'" height="'+(qs+62)+'" rx="14" fill="#fff" stroke="'+P.line+'" stroke-width="1.5"/><path d="'+qd+'" fill="#14100c"/><text x="'+(qx+qs/2)+'" y="'+(qy+qs+28)+'" text-anchor="middle" style="font:700 17px Cairo,sans-serif;fill:'+P.ink+'">امسح لفتح الشجرة</text></g>');
+    }catch(_){}
+  }
   return s.join('');
 }
 
@@ -791,6 +841,8 @@ function render(){
   document.title=treeTitle+' — البحث في الشجرة';
   var warn=V.omitted?(' · '+V.omitted+' غير مرتبط'):'';
   $('#count').textContent=ALL.length+' اسماً · '+V.maxD+' أجيال'+warn;
+  updateLegend();
+  var gN=$('#gN'),gG=$('#gG'),gB=$('#gBy');if(gN)gN.textContent=arNum(ALL.length)+' اسماً';if(gG)gG.textContent=arNum(V.maxD)+' أجيال';if(gB)gB.textContent=preparer?('إعداد: '+preparer):'';
   return g;
 }
 function fitTexts(g){
@@ -894,7 +946,7 @@ function showPanel(n){
    (function(){var d=window.__datesOf&&window.__datesOf(n);if(!d||(!d[0]&&!d[1]))return '';return '<div class="dts">'+(d[0]?'<span>مواليد '+esc(d[0])+'</span>':'')+(d[1]?'<span class="dd">وفاة '+esc(d[1])+'</span>':'')+'</div>'})()+
    '<div class="stats"><div class="stat"><b>'+n.depth+'</b><span>الجيل</span></div>'+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(n.kids.length,'kids','الأبناء')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(sib,'sibs','الإخوة')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(gcOf(n).length,'desc','الأحفاد')+'</div><div id="stl" class="stlist" hidden></div>'+
    par+
-   ''+editRow(n);
+   '<div class="row"><button class="btn sm pri" data-act="share">مشاركة الرابط</button><button class="btn sm" data-act="copy">نسخ النسب</button><button class="btn sm" data-act="kin">صلة القرابة</button></div>'+editRow(n);
   panel.hidden=false;
 }
 
@@ -917,6 +969,8 @@ panel.addEventListener('click',function(e){
   if(b.dataset.open&&selId){toggleStat(b.dataset.open,b);return}
   if(b.dataset.go)select(b.dataset.go);
   else if(b.dataset.act==='close'){clearSel();}
+  else if(b.dataset.act==='share'&&selId){shareNode(NODES.get(selId))}
+  else if(b.dataset.act==='kin'&&selId){openKin(NODES.get(selId))}
   else if(b.dataset.act==='fit'){clearSel();fit(true)}
   else if(b.dataset.act==='addkid'&&selId){window.openKids(NODES.get(selId))}
   else if(b.dataset.act==='del'&&selId){window.askDelete(NODES.get(selId))}
@@ -978,6 +1032,72 @@ $('#zin').onclick=function(){var s=size();cancelAnimationFrame(raf);zoomAt(s.W/2
 $('#zout').onclick=function(){var s=size();cancelAnimationFrame(raf);zoomAt(s.W/2,s.H/2,1/1.35)};
 $('#zfit').onclick=function(){homeMode=false;clearSel();fit(true)};
 window.addEventListener('resize',function(){if(!selId)fit(false)});
+
+/* ---------- مشاركة الرابط / صلة القرابة / مفتاح الأجيال ---------- */
+function arNum(x){return String(x).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function pathKey(n){return n.lin.slice().reverse().join('>')}
+function shareUrl(n){return location.origin+location.pathname+'#p='+encodeURIComponent(pathKey(n))}
+function shareNode(n){
+  var u=shareUrl(n);
+  if(navigator.share){navigator.share({title:n.name+' — '+treeTitle,url:u}).catch(function(){});return}
+  try{navigator.clipboard.writeText(u).then(function(){toast('تم نسخ رابط «'+n.name+'»')},function(){toast(u,6000)})}catch(_){toast(u,6000)}
+}
+function openFromHash(){
+  var m=/^#p=(.+)$/.exec(location.hash);if(!m)return false;
+  var key;try{key=decodeURIComponent(m[1])}catch(_){return false}
+  var hit=null;ALL.forEach(function(n){if(!n.virtual&&pathKey(n)===key)hit=n});
+  if(hit){homeMode=false;select(hit.id);return true}
+  return false;
+}
+function updateLegend(){
+  var el=$('#legend');if(!el||!C)return;
+  var cnt=Math.max(0,Math.min(8,V.maxD-(C.virtual?0:C.depth))),h='';
+  for(var i=0;i<cnt;i++)h+='<span><i style="background:'+COLS[i%8]+'"></i>الجيل '+arNum((C.virtual?0:C.depth)+1+i)+'</span>';
+  el.innerHTML=h+'<span class="pth"><i></i>مسار النسب</span>';
+}
+var kinEl=$('#kinm'),kinMap={};
+function ancestorsOf(n){var a=[];while(n&&!n.virtual){a.push(n);n=n.parent}return a}
+function kinFind(v){
+  v=clean(v);if(!v)return null;
+  if(kinMap[v])return kinMap[v];
+  var q=norm(v),ex=ALL.filter(function(n){return n.nk===q});
+  if(ex.length===1)return ex[0];if(ex.length>1)return ex;
+  var pt=ALL.filter(function(n){return n.key.indexOf(q)>=0});
+  return pt.length===1?pt[0]:(pt.length?pt:null);
+}
+function arDeg(m){return ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة'][m-1]||arNum(m)}
+function kinDesc(ch,an,d){return esc(ch.name)+' '+(d===1?'هو ابن '+esc(an.name):d===2?'هو حفيد '+esc(an.name):'من أحفاد '+esc(an.name)+' (بينهما '+arNum(d)+' أجيال)')}
+function kinCalc(){
+  var out=$('#kinres'),a=kinFind($('#kin1').value),b=kinFind($('#kin2').value);
+  if(!a||!b){out.textContent='اختر الاسمين من القائمة.';return}
+  if(Array.isArray(a)||Array.isArray(b)){out.textContent='يوجد أكثر من شخص بهذا الاسم. اختر من القائمة المنسدلة (يظهر فيها النسب الكامل).';return}
+  var set={};ancestorsOf(a).forEach(function(x){set[x.id]=1});
+  var l=b;while(l&&!l.virtual&&!set[l.id])l=l.parent;
+  if(!l||l.virtual){out.textContent='لا يجمعهما جد مشترك في الشجرة.';return}
+  var da=a.depth-l.depth,db=b.depth-l.depth,t;
+  if(da===0&&db===0)t='هذا هو نفس الشخص.';
+  else if(da===0)t=kinDesc(b,a,db)+'.';
+  else if(db===0)t=kinDesc(a,b,da)+'.';
+  else if(da===1&&db===1)t=esc(a.name)+' و'+esc(b.name)+' أخوان، أبوهما '+esc(l.name)+'.';
+  else if(da===db)t='أبناء عمومة من الدرجة '+arDeg(da-1)+'.';
+  else{
+    var u=da<db?a:b,v=da<db?b:a,du=Math.min(da,db),dv=Math.max(da,db);
+    t=du===1?(esc(u.name)+' عمّ '+(dv===2?esc(v.name):'أسلاف '+esc(v.name))+' (يفصل بينهما '+arNum(dv-du)+' '+(dv-du===1?'جيل':'أجيال')+').')
+            :('أبناء عمومة من الدرجة '+arDeg(du-1)+'، ويفصل بينهما '+arNum(dv-du)+' '+(dv-du===1?'جيل':'أجيال')+'.');
+  }
+  out.innerHTML='<b>'+t+'</b><br><span style="color:#6b5c45;font-size:13px">أقرب جد مشترك: '+esc(l.name)+' (يبعد عن الأول '+arNum(da)+' وعن الثاني '+arNum(db)+' أجيال)</span>';
+}
+window.openKin=function(n){
+  kinMap={};var o='';
+  ALL.forEach(function(x){var k=x.lin.join(' بن ');kinMap[k]=x;o+='<option value="'+esc(k)+'"></option>'});
+  $('#kinl').innerHTML=o;
+  $('#kin1').value=n?n.lin.join(' بن '):'';$('#kin2').value='';$('#kinres').textContent='';
+  kinEl.classList.add('on');setTimeout(function(){$('#kin2').focus()},50);
+};
+$('#kinok').onclick=kinCalc;
+$('#kinclose').onclick=function(){kinEl.classList.remove('on')};
+kinEl.addEventListener('pointerdown',function(e){if(e.target===kinEl)kinEl.classList.remove('on')});
+['#kin1','#kin2'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')kinCalc();if(e.key==='Escape')kinEl.classList.remove('on')})});
 
 /* ---------- search ---------- */
 var q=$('#q'),list=$('#list'),res=[],act=0;
@@ -1132,7 +1252,7 @@ var curText=DATA,addMap={},addOk='';
 /* ضع هنا رابط النشر (CSV) ليرى كل من يفتح الصفحة آخر نسخة من الجدول دون أي إعداد */
 var SHEET_DEFAULT='https://docs.google.com/spreadsheets/d/e/2PACX-1vRQuMmvGUoZk-k0e1mc8PKAUeTp4oH5wc6TTP9dgX7SoC8QvwG48CthFMcKvbpMpn_wmUY8z8ICJBJK/pub?gid=0&single=true&output=csv';
 var API_DEFAULT='https://script.google.com/macros/s/AKfycbyIY_-scq8isaQVSy7p5eIipaWupC8S1zi__T5mgQ9T0otS6mxWrT9kkWnmfYgDSWT5PA/exec';
-var API_URL=API_DEFAULT;try{var _q=new URLSearchParams(location.search).get('api');if(_q)API_URL=_q}catch(_){}
+var API_URL=API_DEFAULT;
 var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
 (function(){
   var sm=$('#sheetm');
@@ -1152,8 +1272,6 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
       var c=r.filter(Boolean);if(rootPrefix&&c[0]!==rootPrefix)c.unshift(rootPrefix);return c.join('\t')}).join('\n');
   };
   function cfgLoad(){try{var o=SHEET_DEFAULT?null:JSON.parse(localStorage.getItem('clanSheet')||'null');if(o){SHEET_URL=o.u||'';SHEET_EDIT=o.e||'';SHEET_ROOT=o.r===undefined?'حمزة':o.r}}catch(_){}
-    var qs='';try{qs=new URLSearchParams(location.search).get('sheet')}catch(_){}
-    if(qs)SHEET_URL=qs;
     if(window.__sheetUrl)SHEET_URL=window.__sheetUrl}
   function cfgSave(){try{localStorage.setItem('clanSheet',JSON.stringify({u:SHEET_URL,e:SHEET_EDIT,r:SHEET_ROOT}))}catch(_){}}
   function ui(){
@@ -1186,7 +1304,7 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
       if(typeof res==='string')throw new Error(res);
       sheetOn=true;
       if(!first){view=keep;apply()}
-      if(id&&NODES.get(id)){selId=null;select(id)}
+      if(id&&NODES.get(id)){selId=null;select(id)}else if(first)openFromHash();
       if(!quiet)toast('تم التحديث من الجدول: '+ALL.length+' اسماً');
       return true;
     }catch(e){
@@ -1549,7 +1667,7 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
   });
   if(window.__editor&&cred){post({action:'login',user:cred.u,pass:cred.p}).then(function(res){if(res.ok){window.__role=res.role||'editor';label()}else if(/غير صحيحة/.test(res.error||'')){dead(res.error)}})}
   var gate=$('#gate');
-  function showGate(){if(API_URL&&SHEET_URL&&!window.__editor&&location.hash!=='#admin')gate.classList.add('on')}
+  function showGate(){if(API_URL&&SHEET_URL&&!window.__editor&&location.hash!=='#admin'&&!/^#p=/.test(location.hash))gate.classList.add('on')}
   $('#gVis').onclick=function(){gate.classList.remove('on')};
   $('#gEd').onclick=function(){$('#btnLogin').click()};
   var _lgok=doLogin;
@@ -1559,6 +1677,7 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
 })();
 
 /* ---------- start ---------- */
+(function(){var q=document.createElement('script');q.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';q.async=true;q.onload=function(){if(window.__rerender)window.__rerender()};document.head.appendChild(q)})();
 
 function setTheme(k,rr){
   if(!THEMES[k])k='light';
@@ -1629,6 +1748,7 @@ setTheme(_t0||'white',false);
 var saved=null;
 try{saved=JSON.parse(localStorage.getItem(STORE)||'null')}catch(_){}
 if(!(saved&&saved.d&&typeof loadData(saved.d,saved.t,false,saved.p===undefined?PREPARER:saved.p)==='object'))loadData(DATA,'',true);
+openFromHash();
 if(SHEET_URL)setTimeout(function(){syncSheet(true)},50);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
   var id=selId,keep={x:view.x,y:view.y,k:view.k};
