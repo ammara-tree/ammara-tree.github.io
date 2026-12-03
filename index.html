@@ -943,6 +943,7 @@ function commitView(){
 }
 function apply(){
   if(_ap)return;_ap=requestAnimationFrame(function(){_ap=0;
+    var _mk=minK();if(view.k<_mk){var _s=size(),_f=_mk/view.k,_cx=_s.W/2,_cy=_s.H/2;view.x=_cx-(_cx-view.x)*_f;view.y=_cy-(_cy-view.y)*_f;view.k=_mk}
     if(!_mob||!_cm){commitView();return}
     /* الهاتف: نحرّك طبقة جاهزة بكرت الشاشة ثم نعيد الرسم بوضوح عند التوقف */
     var s=view.k/_cm.k,tx=view.x-_cm.x*s,ty=view.y-_cm.y*s;
