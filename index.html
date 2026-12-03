@@ -953,6 +953,7 @@ function apply(){
   });
 }
 function size(){var r=stage.getBoundingClientRect();return {W:r.width,H:r.height}}
+function minK(){var s=size();return Math.max(.03,Math.min((s.W-24)/dims.w,(s.H-24)/dims.h)*.9)}
 var homeMode=true;
 function fit(animate){
   var s=size(),pad=24;
@@ -971,14 +972,14 @@ function anim(t,ms){
   })(t0);
 }
 function zoomAt(cx,cy,f){homeMode=false;
-  var k=Math.max(.03,Math.min(4,view.k*f));f=k/view.k;
+  var k=Math.max(minK(),Math.min(4,view.k*f));f=k/view.k;
   view.x=cx-(cx-view.x)*f;view.y=cy-(cy-view.y)*f;view.k=k;apply();
 }
 var _tk=0,_ta=null,_szr=0,inr=0,vel={x:0,y:0,t:0};
 function smoothZoom(cx,cy,f){
   cancelAnimationFrame(inr);homeMode=false;
   if(!_szr)_tk=view.k;
-  _tk=Math.max(.03,Math.min(4,_tk*f));_ta={x:cx,y:cy};
+  _tk=Math.max(minK(),Math.min(4,_tk*f));_ta={x:cx,y:cy};
   if(_szr)return;
   (function step(){
     var d=_tk-view.k;
@@ -1100,7 +1101,7 @@ stage.addEventListener('pointermove',function(e){
   var p=rel(e);ptrs.set(e.pointerId,p);
   if(ptrs.size>=2&&pinch){
     var a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;
-    var k=Math.max(.03,Math.min(4,pinch.k*d/pinch.d)),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
+    var k=Math.max(minK(),Math.min(4,pinch.k*d/pinch.d)),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
     var wx=(pinch.cx-pinch.x)/pinch.k,wy=(pinch.cy-pinch.y)/pinch.k;
     view.k=k;view.x=cx-wx*k;view.y=cy-wy*k;moved=true;apply();
   }else if(drag){
