@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البحث في شجرة العشيرة</title>
+<title>شجرة آل عمارة</title>
+<meta name="description" content="سلسلة نسب عشيرة آل عمارة وأجيالها في مكان واحد — ابحث عن أي اسم وتعرّف على موقعه في الشجرة.">
+<meta name="theme-color" content="#0f3d2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="شجرة آل عمارة">
+<meta property="og:title" content="شجرة آل عمارة">
+<meta property="og:description" content="سلسلة نسب العشيرة وأجيالها في مكان واحد — ابحث عن أي اسم وتعرّف على موقعه في الشجرة.">
+<meta property="og:url" content="https://ammara-tree.github.io/">
+<meta property="og:image" content="https://ammara-tree.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ammara-tree.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -243,7 +256,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d1a845"/><stop offset="1" stop-color="#8f6a22"/></linearGradient>
       <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ad98f"/><stop offset=".55" stop-color="#34a057"/><stop offset="1" stop-color="#14703a"/></linearGradient>
       <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7e08a"/><stop offset=".55" stop-color="#5aae43"/><stop offset="1" stop-color="#2a7a2b"/></linearGradient>
-      <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#43301f"/><stop offset=".28" stop-color="#7a5c3f"/><stop offset=".5" stop-color="#a68563"/><stop offset=".78" stop-color="#6b4f35"/><stop offset="1" stop-color="#37261a"/></linearGradient>
+      <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient><linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#43301f"/><stop offset=".28" stop-color="#7a5c3f"/><stop offset=".5" stop-color="#a68563"/><stop offset=".78" stop-color="#6b4f35"/><stop offset="1" stop-color="#37261a"/></linearGradient>
       <linearGradient id="trunkShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0f05" stop-opacity="0"/><stop offset=".55" stop-color="#1e0f05" stop-opacity="0"/><stop offset="1" stop-color="#1e0f05" stop-opacity=".42"/></linearGradient>
       <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/><stop offset=".72" stop-color="#fffbea" stop-opacity=".62"/><stop offset="1" stop-color="#fffbea" stop-opacity="0"/></radialGradient>
       <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop id="pst0" offset="0" stop-color="#fbf7ea"/><stop id="pst1" offset="1" stop-color="#f4eed9"/></linearGradient>
@@ -741,14 +754,14 @@ function labelSvg(n,g){
   if(isLeaf){
     col=COLS[(Math.max(1,n.lvl)-1)%8];var fs=L.fs,w2=L.w,h=L.h,len=L.len,wid=len*.36;
     var sx=L.left?-1:1,tx=sx*(len+5);
-    var leaf='<g class="leafg" transform="scale('+sx+' 1)"><path d="'+leafPath(len,wid)+'" fill="'+col+'" fill-opacity=".78" stroke="'+col+'" stroke-width=".9"/><path d="M'+f1(len*.1)+' 0L'+f1(len*.86)+' 0" stroke="#d8f2c8" stroke-width=".7" opacity=".7"/></g>';
+    var leaf='<g class="leafg" transform="scale('+sx+' 1)"><path d="'+leafPath(len,wid)+'" fill="'+col+'" fill-opacity=".78" stroke="'+col+'" stroke-width=".9"/><path d="'+leafPath(len,wid)+'" fill="url(#gloss)"/><path d="M'+f1(len*.1)+' 0L'+f1(len*.86)+' 0" stroke="#fff" stroke-width=".8" opacity=".6"/></g>';
     var pu=(!window.__hidePhotos&&window.__photoUrl?window.__photoUrl(n,120):'');if(pu)leaf=photoMedal(pu,col,sx*14,0,10.6);tx+=sx*5;
     var px=L.left?-(len+5+w2+6):(len+1);
     return '<g class="lab" data-id="'+id+'" transform="translate('+f1(n.x)+' '+f1(n.y)+') rotate('+f1(L.rot)+')"><rect class="pill" x="'+f1(px)+'" y="-10" width="'+f1(w2+10)+'" height="20" rx="6"/><rect class="hit" x="'+f1(px-2)+'" y="-11" width="'+f1(w2+14)+'" height="22"/>'+leaf+'<text class="tx" x="'+f1(tx)+'" y="4.5" text-anchor="'+(L.left?'end':'start')+'" style="font-size:'+fs+'px;fill:'+col+'">'+esc(n.name)+'</text></g>';
   }
   col=COLS[(Math.max(1,n.lvl)-1)%8];
   var ty=L.side<0?-4:L.fs-1;
-  return '<g class="lab" data-id="'+id+'" transform="translate('+f1(n.x)+' '+f1(n.y)+') rotate('+f1(L.rot)+')"><rect class="pill" x="'+f1(L.x0-2)+'" y="'+f1(L.y0-2)+'" width="'+f1(L.x1-L.x0+4)+'" height="'+f1(L.y1-L.y0+4)+'" rx="6"/><rect class="hit" x="'+f1(L.x0-4)+'" y="'+f1(L.y0-4)+'" width="'+f1(L.x1-L.x0+8)+'" height="'+f1(L.y1-L.y0+8)+'"/><circle class="dot" r="4" fill="'+col+'" stroke="#fff" stroke-width="1.3"/>'+(function(){var pu=(!window.__hidePhotos&&window.__photoUrl?window.__photoUrl(n,120):'');return pu?photoMedal(pu,col,0,0,8.6):''})()+'<text class="tx" x="'+(L.left?L.gap+(!window.__hidePhotos&&window.__photoUrl&&window.__photoUrl(n,50)?8:0):-L.gap-(!window.__hidePhotos&&window.__photoUrl&&window.__photoUrl(n,50)?8:0))+'" y="'+f1(ty)+'" text-anchor="'+(L.left?'start':'end')+'" style="font-size:'+f1(L.fs)+'px;fill:'+col+'">'+esc(n.name)+'</text></g>';
+  return '<g class="lab" data-id="'+id+'" transform="translate('+f1(n.x)+' '+f1(n.y)+') rotate('+f1(L.rot)+')"><rect class="pill" x="'+f1(L.x0-2)+'" y="'+f1(L.y0-2)+'" width="'+f1(L.x1-L.x0+4)+'" height="'+f1(L.y1-L.y0+4)+'" rx="6"/><rect class="hit" x="'+f1(L.x0-4)+'" y="'+f1(L.y0-4)+'" width="'+f1(L.x1-L.x0+8)+'" height="'+f1(L.y1-L.y0+8)+'"/><circle class="dot" r="4.6" fill="'+col+'" stroke="#fffdf5" stroke-width="1.8"/>'+(function(){var pu=(!window.__hidePhotos&&window.__photoUrl?window.__photoUrl(n,120):'');return pu?photoMedal(pu,col,0,0,8.6):''})()+'<text class="tx" x="'+(L.left?L.gap+(!window.__hidePhotos&&window.__photoUrl&&window.__photoUrl(n,50)?8:0):-L.gap-(!window.__hidePhotos&&window.__photoUrl&&window.__photoUrl(n,50)?8:0))+'" y="'+f1(ty)+'" text-anchor="'+(L.left?'start':'end')+'" style="font-size:'+f1(L.fs)+'px;fill:'+col+'">'+esc(n.name)+'</text></g>';
 }
 
 /* ---------- وضع الأسماء دون تداخل ---------- */
