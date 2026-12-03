@@ -938,7 +938,7 @@ function lineageText(n){return n.lin.join(' بن ')}
 var _ap=0,_mvT=0,_cm=null,_mob=true;
 function commitView(){
   vp.setAttribute('transform','translate('+view.x+' '+view.y+') scale('+view.k+')');
-  svg.style.transform='';svg.style.willChange='';_cm={x:view.x,y:view.y,k:view.k};
+  svg.style.transform='';_cm={x:view.x,y:view.y,k:view.k};
   document.body.classList.remove('mv');
 }
 function apply(){
@@ -949,7 +949,7 @@ function apply(){
     svg.style.transformOrigin='0 0';svg.style.willChange='transform';
     svg.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+s+')';
     document.body.classList.add('mv');
-    clearTimeout(_mvT);_mvT=setTimeout(commitView,170);
+    clearTimeout(_mvT);_mvT=setTimeout(commitView,300);
   });
 }
 function size(){var r=stage.getBoundingClientRect();return {W:r.width,H:r.height}}
