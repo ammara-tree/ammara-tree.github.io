@@ -858,7 +858,7 @@ function render(){
   var warn=V.omitted?(' · '+V.omitted+' غير مرتبط'):'';
   $('#count').textContent=ALL.length+' اسماً · '+V.maxD+' أجيال'+warn;
   updateLegend();
-  var gN=$('#gN'),gG=$('#gG'),gB=$('#gBy');if(gN)gN.textContent=arNum(ALL.length)+' اسماً';if(gG)gG.textContent=arNum(V.maxD)+' أجيال';if(gB)gB.textContent=preparer?('إعداد: '+preparer):'';
+  window.__gs=function(){var w=window.__gw!==false,gN=$('#gN'),gG=$('#gG'),gB=$('#gBy');if(gN)gN.textContent=w?'… اسماً':arNum(ALL.length)+' اسماً';if(gG)gG.textContent=w?'… أجيال':arNum(V.maxD)+' أجيال';if(gB)gB.textContent=preparer?('إعداد: '+preparer):''};window.__gs();
   return g;
 }
 function fitTexts(g){
@@ -1324,8 +1324,9 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
     $('#btnLogin').style.display=(on&&API_URL)?'':'none';
     if(SHEET_DEFAULT&&location.hash!=='#admin'){$('#btnSheet').style.display='none';$('#btnData').style.display='none'}
   }
+  setTimeout(function(){if(window.__gw!==false){window.__gw=false;window.__gs&&window.__gs()}},12000);
   window.syncSheet=async function(quiet){
-    if(!SHEET_URL)return false;
+    if(!SHEET_URL){window.__gw=false;window.__gs&&window.__gs();return false}
     try{
       var urls=[],csv=null,lastErr=null,txt='';
       if(API_URL)urls.push(API_URL+(API_URL.indexOf('?')<0?'?':'&')+'action=csv&_t='+Date.now());
@@ -1344,12 +1345,13 @@ var SHEET_URL=SHEET_DEFAULT,SHEET_EDIT='',SHEET_ROOT='حمزة',sheetOn=false;
       var id=selId,keep={x:view.x,y:view.y,k:view.k},first=!sheetOn;
       var res=loadData(txt,treeTitle,false,preparer);
       if(typeof res==='string')throw new Error(res);
-      sheetOn=true;
+      sheetOn=true;window.__gw=false;window.__gs&&window.__gs();
       if(!first){view=keep;apply()}
       if(id&&NODES.get(id)){selId=null;select(id)}else if(first)openFromHash();
       if(!quiet)toast('تم التحديث من الجدول: '+ALL.length+' اسماً');
       return true;
     }catch(e){
+      window.__gw=false;window.__gs&&window.__gs();
       toast('تعذر قراءة الجدول ('+(e&&e.message?e.message:e)+'). يُعرض آخر نسخة محفوظة.');
       return false;
     }
