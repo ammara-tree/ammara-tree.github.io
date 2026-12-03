@@ -944,6 +944,7 @@ function commitView(){
 function apply(){
   if(_ap)return;_ap=requestAnimationFrame(function(){_ap=0;
     var _mk=minK();if(view.k<_mk){var _s=size(),_f=_mk/view.k,_cx=_s.W/2,_cy=_s.H/2;view.x=_cx-(_cx-view.x)*_f;view.y=_cy-(_cy-view.y)*_f;view.k=_mk}
+    if(!homeMode)clampPan();
     if(!_mob||!_cm){commitView();return}
     /* الهاتف: نحرّك طبقة جاهزة بكرت الشاشة ثم نعيد الرسم بوضوح عند التوقف */
     var s=view.k/_cm.k,tx=view.x-_cm.x*s,ty=view.y-_cm.y*s;
@@ -954,7 +955,10 @@ function apply(){
   });
 }
 function size(){var r=stage.getBoundingClientRect();return {W:r.width,H:r.height}}
-function minK(){var s=size();return Math.max(.03,Math.min((s.W-24)/dims.w,(s.H-24)/dims.h)*.9)}
+function minK(){var s=size();if(innerWidth<=720)return Math.max(.03,(s.W-6)/dims.w);return Math.max(.03,Math.min((s.W-24)/dims.w,(s.H-24)/dims.h)*.9)}
+function clampPan(){var s=size(),w=dims.w*view.k,h=dims.h*view.k,m=70;
+  if(w<=s.W)view.x=(s.W-w)/2;else view.x=Math.min(m,Math.max(s.W-w-m,view.x));
+  if(h<=s.H)view.y=(s.H-h)/2;else view.y=Math.min(m,Math.max(s.H-h-m,view.y))}
 var homeMode=true;
 function fit(animate){
   var s=size(),pad=24;
