@@ -1170,6 +1170,8 @@ function kinFind(v){
   var pt=ALL.filter(function(n){return n.key.indexOf(q)>=0});
   return pt.length===1?pt[0]:(pt.length?pt:null);
 }
+function kinUp(n,l){var x=n;while(x&&x.depth>l.depth+1)x=x.parent;return x}
+function kinLbl(n,l,x){var k=n.depth-l.depth-1;return (k===1?'أبو ':k===2?'جدّ ':k===3?'أبو جدّ ':'أحد أجداد ')+esc(n.name)+' ('+esc(x.name)+')'}
 function arDeg(m){return ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة'][m-1]||arNum(m)}
 function kinDesc(ch,an,d){return esc(ch.name)+' '+(d===1?'هو ابن '+esc(an.name):d===2?'هو حفيد '+esc(an.name):'من أحفاد '+esc(an.name))}
 function kinCalc(){
@@ -1184,7 +1186,7 @@ function kinCalc(){
   else if(da===0)t=kinDesc(b,a,db)+'.';
   else if(db===0)t=kinDesc(a,b,da)+'.';
   else if(da===1&&db===1)t=esc(a.name)+' و'+esc(b.name)+' أخوان، أبوهما '+esc(l.name)+'.';
-  else if(da===db)t='أبناء عمومة من الدرجة '+arDeg(da-1)+'.';
+  else if(da===db){var xa=kinUp(a,l),xb=kinUp(b,l);t=kinLbl(a,l,xa)+' و'+kinLbl(b,l,xb)+' أخوان، فهما أبناء عمومة من الدرجة '+arDeg(da-1)+'.'}
   else{
     var u=da<db?a:b,v=da<db?b:a,du=Math.min(da,db),dv=Math.max(da,db);
     var br=v;while(br&&br.depth>l.depth+du)br=br.parent;/* أخو u الذي ينحدر منه v */
@@ -1193,7 +1195,7 @@ function kinCalc(){
       t=dv===2?(esc(u.name)+' عمّ '+esc(v.name)+'، وهو أخو أبيه ('+bn+').')
         :dv===3?(esc(u.name)+' أخو جدّ '+esc(v.name)+' ('+bn+').')
         :(esc(u.name)+' أخو '+bn+'، أحد أجداد '+esc(v.name)+'.');
-    }else t='أبناء عمومة من الدرجة '+arDeg(du-1)+'.';
+    }else{var xa=kinUp(a,l),xb=kinUp(b,l);t=kinLbl(a,l,xa)+' و'+kinLbl(b,l,xb)+' أخوان، فهما أبناء عمومة من الدرجة '+arDeg(du-1)+'.'}
   }
   out.innerHTML='<b>'+t+'</b><br><span style="color:#6b5c45;font-size:13px">أقرب جد مشترك: '+esc(l.name)+'</span>';
 }
