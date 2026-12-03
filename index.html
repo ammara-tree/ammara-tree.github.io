@@ -209,7 +209,7 @@ body.bd-white header{background:#fff;border-bottom:2px solid #d8d8d8;box-shadow:
 #kinm{position:fixed;inset:0;background:rgba(40,28,18,.5);display:none;align-items:center;justify-content:center;z-index:93;padding:16px}
 #kinm.on{display:flex}
 @media (min-width:901px){#legend{top:84px;right:18px;flex-direction:column;align-items:flex-end;max-width:none}}
-@media (max-width:720px){#legend{top:128px;max-width:calc(100% - 28px)}}
+@media (max-width:720px){#legend{top:128px;max-width:calc(100% - 20px);right:10px;gap:4px;flex-wrap:nowrap}#legend span{font-size:10px;padding:2px 6px;gap:3px;white-space:nowrap}#legend i{width:7px;height:7px}#legend span.pth i{width:10px;height:3px}}
 </style>
 </head>
 <body>
@@ -865,7 +865,7 @@ function fitTexts(g){
 function lineageText(n){return n.lin.join(' بن ')}
 
 /* ---------- view ---------- */
-var _ap=0,_mvT=0,_cm=null,_mob=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||innerWidth<=720;
+var _ap=0,_mvT=0,_cm=null,_mob=true;
 function commitView(){
   vp.setAttribute('transform','translate('+view.x+' '+view.y+') scale('+view.k+')');
   svg.style.transform='';svg.style.willChange='';_cm={x:view.x,y:view.y,k:view.k};
@@ -944,7 +944,7 @@ function showPanel(n){
   var kids=n.kids.slice(0,40).map(function(k){return '<button class="chip" data-go="'+esc(k.id)+'">'+esc(k.name)+'</button>'}).join('');
   var par=(n.parent&&!n.parent.virtual)?'<div class="sec">الأب</div><div class="chips"><button class="chip" data-go="'+esc(n.parent.id)+'">'+esc(n.parent.name)+'</button></div>':'';
   panel.innerHTML='<button class="x" data-act="close" title="إلغاء التحديد">×</button>'+
-   (function(){var u=window.__photoUrl&&window.__photoUrl(n,240);return u?'<div class="ph"><button class="av" data-act="zoom" title="تكبير الصورة"><img src="'+u+'" alt="" referrerpolicy="no-referrer"></button><h2>'+esc(n.name)+'</h2></div>':'<h2>'+esc(n.name)+'</h2>'})()+
+   (function(){var u=window.__photoUrl&&window.__photoUrl(n,240);return u?'<div class="ph"><button class="av" data-act="zoom" title="تكبير الصورة"><img src="'+u+'" alt="" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.replace(/w240$/,\'w160\')}"></button><h2>'+esc(n.name)+'</h2></div>':'<h2>'+esc(n.name)+'</h2>'})()+
    '<div class="lin">'+esc(lineageText(n))+'</div>'+
    (function(){var d=window.__datesOf&&window.__datesOf(n);if(!d||(!d[0]&&!d[1]))return '';return '<div class="dts">'+(d[0]?'<span>مواليد '+esc(d[0])+'</span>':'')+(d[1]?'<span class="dd">وفاة '+esc(d[1])+'</span>':'')+'</div>'})()+
    '<div class="stats"><div class="stat"><b>'+n.depth+'</b><span>الجيل</span></div>'+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(n.kids.length,'kids','الأبناء')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(sib,'sibs','الإخوة')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(gcOf(n).length,'desc','الأحفاد')+'</div><div id="stl" class="stlist" hidden></div>'+
