@@ -1049,7 +1049,7 @@ function showPanel(n){
    (function(){var d=window.__datesOf&&window.__datesOf(n);if(!d||(!d[0]&&!d[1]))return '';return '<div class="dts">'+(d[0]?'<span>مواليد '+esc(d[0])+'</span>':'')+(d[1]?'<span class="dd">وفاة '+esc(d[1])+'</span>':'')+'</div>'})()+
    '<div class="stats"><div class="stat"><b>'+n.depth+'</b><span>الجيل</span></div>'+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(n.kids.length,'kids','الأبناء')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(sib,'sibs','الإخوة')+(function(v,k,l){return v?'<button class="stat tap" data-open="'+k+'"><b>'+v+'</b><span>'+l+'</span></button>':'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'})(gcOf(n).length,'desc','الأحفاد')+'</div><div id="stl" class="stlist" hidden></div>'+
    par+
-   '<div class="row"><button class="btn sm pri" data-act="share">مشاركة الرابط</button><button class="btn sm" data-act="copy">نسخ النسب</button><button class="btn sm" data-act="kin">صلة القرابة</button></div>'+editRow(n);
+   '<div class="row"><button class="btn sm pri" data-act="share">مشاركة الرابط</button><button class="btn sm" data-act="kin">صلة القرابة</button></div>'+editRow(n);
   panel.hidden=false;
 }
 
