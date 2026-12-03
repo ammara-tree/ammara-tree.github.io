@@ -1171,7 +1171,7 @@ function kinFind(v){
   return pt.length===1?pt[0]:(pt.length?pt:null);
 }
 function arDeg(m){return ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة'][m-1]||arNum(m)}
-function kinDesc(ch,an,d){return esc(ch.name)+' '+(d===1?'هو ابن '+esc(an.name):d===2?'هو حفيد '+esc(an.name):'من أحفاد '+esc(an.name)+' (بينهما '+arNum(d)+' أجيال)')}
+function kinDesc(ch,an,d){return esc(ch.name)+' '+(d===1?'هو ابن '+esc(an.name):d===2?'هو حفيد '+esc(an.name):'من أحفاد '+esc(an.name))}
 function kinCalc(){
   var out=$('#kinres'),a=kinFind($('#kin1').value),b=kinFind($('#kin2').value);
   if(!a||!b){out.textContent='اختر الاسمين من القائمة.';return}
@@ -1187,10 +1187,15 @@ function kinCalc(){
   else if(da===db)t='أبناء عمومة من الدرجة '+arDeg(da-1)+'.';
   else{
     var u=da<db?a:b,v=da<db?b:a,du=Math.min(da,db),dv=Math.max(da,db);
-    t=du===1?(esc(u.name)+' عمّ '+(dv===2?esc(v.name):'أسلاف '+esc(v.name))+' (يفصل بينهما '+arNum(dv-du)+' '+(dv-du===1?'جيل':'أجيال')+').')
-            :('أبناء عمومة من الدرجة '+arDeg(du-1)+'، ويفصل بينهما '+arNum(dv-du)+' '+(dv-du===1?'جيل':'أجيال')+'.');
+    var br=v;while(br&&br.depth>l.depth+du)br=br.parent;/* أخو u الذي ينحدر منه v */
+    var bn=br?esc(br.name):'';
+    if(du===1){
+      t=dv===2?(esc(u.name)+' عمّ '+esc(v.name)+'، وهو أخو أبيه ('+bn+').')
+        :dv===3?(esc(u.name)+' أخو جدّ '+esc(v.name)+' ('+bn+').')
+        :(esc(u.name)+' أخو '+bn+'، أحد أجداد '+esc(v.name)+'.');
+    }else t='أبناء عمومة من الدرجة '+arDeg(du-1)+'.';
   }
-  out.innerHTML='<b>'+t+'</b><br><span style="color:#6b5c45;font-size:13px">أقرب جد مشترك: '+esc(l.name)+' (يبعد عن الأول '+arNum(da)+' وعن الثاني '+arNum(db)+' أجيال)</span>';
+  out.innerHTML='<b>'+t+'</b><br><span style="color:#6b5c45;font-size:13px">أقرب جد مشترك: '+esc(l.name)+'</span>';
 }
 window.openKin=function(n){
   kinMap={};var o='';
